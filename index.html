@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<!--
+  ԾԱՆՈՒՑՈՒՄ ՍԵՓԱԿԱՆԱՏԵՐՈՋ ՀԱՄԱՐ.
+  «ԱՐԱՐԱՏ ԷԿՈ» անունը և տեքստերը պլեյսհոլդեր են։ Փոխարինեք ձեր իրական
+  ընկերության անունով, տեքստերով ու նկարների ստորագրություններով (search/replace)։
+  1.JPG–7.JPG նկարները պետք է մնան index.html-ի հետ նույն թղթապանակում։
+-->
+<html lang="hy" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Բացառիկ Էկո Տներ</title>
+<meta name="description" content="Բացառիկ էկո տների նախագծում և կառուցում։ Բազմամյա փորձ, անհատական ճարտարապետություն, որակյալ բնական նյութեր։ Քառակուսի մետրը՝ 120,000 ֏-ից։">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;400;500;600;700&family=Noto+Serif+Armenian:wght@500;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+/* ============ RESET ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;}
+svg{display:block;}
+
+/* ============ THEME TOKENS ============ */
+:root{
+  --bg:#F1ECE1;
+  --surface:#FFFFFF;
+  --surface-soft:#E9E3D3;
+  --ink:#1E2118;
+  --ink-soft:#5C6354;
+  --line:rgba(30,33,24,0.14);
+  --moss:#3C5B3E;
+  --moss-soft:#E2E8DA;
+  --clay:#AD6E3B;
+  --clay-soft:#F3E2D2;
+  --ring-1: rgba(60,91,62,0.30);
+  --ring-2: rgba(60,91,62,0.22);
+  --ring-3: rgba(60,91,62,0.15);
+  --shadow: 0 18px 50px -20px rgba(30,33,24,0.35);
+
+  --section-py: clamp(64px, 9vw, 120px);
+  --container: 1180px;
+  --radius: 2px;
+  --ease: cubic-bezier(.22,.7,.2,1);
+}
+
+html[data-theme="dark"]{
+  --bg:#14170F;
+  --surface:#1C2017;
+  --surface-soft:#222619;
+  --ink:#EEEAE0;
+  --ink-soft:#A7AC9B;
+  --line:rgba(238,234,224,0.14);
+  --moss:#93B98C;
+  --moss-soft:#232B1E;
+  --clay:#D69A66;
+  --clay-soft:#2B2218;
+  --ring-1: rgba(147,185,140,0.22);
+  --ring-2: rgba(147,185,140,0.15);
+  --ring-3: rgba(147,185,140,0.09);
+  --shadow: 0 18px 60px -20px rgba(0,0,0,0.6);
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+}
+
+/* ============ BASE ============ */
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Noto Sans Armenian', sans-serif;
+  font-weight:400;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  transition:background-color .4s var(--ease), color .4s var(--ease);
+}
+
+.container{
+  width:100%;
+  max-width:var(--container);
+  margin:0 auto;
+  padding-inline:24px;
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:12px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--clay);
+  font-weight:600;
+  margin-bottom:18px;
+}
+.eyebrow::before{
+  content:"";
+  width:22px;height:1px;
+  background:var(--clay);
+}
+
+h1,h2,h3{
+  font-family:'Noto Serif Armenian', serif;
+  font-weight:700;
+  letter-spacing:-0.01em;
+  color:var(--ink);
+}
+
+h2{
+  font-size:clamp(30px, 4vw, 46px);
+  line-height:1.15;
+  margin-bottom:20px;
+}
+
+.section-head{
+  max-width:640px;
+  margin-bottom:56px;
+}
+.section-head p{color:var(--ink-soft); font-size:17px;}
+
+section{padding-block:var(--section-py);}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:15px 30px;
+  border-radius:var(--radius);
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:.03em;
+  white-space:nowrap;
+  transition:transform .35s var(--ease), background-color .3s, color .3s, border-color .3s;
+}
+.btn-primary{
+  background:var(--ink);
+  color:var(--bg);
+}
+html[data-theme="dark"] .btn-primary{ background:var(--moss); color:#0F130C; }
+.btn-primary:hover{ transform:translateY(-3px); }
+
+.btn-outline{
+  border:1px solid var(--line);
+  color:var(--ink);
+}
+.btn-outline:hover{
+  border-color:var(--ink);
+  transform:translateY(-3px);
+}
+
+.btn-icon{width:16px;height:16px;flex:none;}
+
+/* focus visibility */
+a:focus-visible, button:focus-visible{
+  outline:2px solid var(--clay);
+  outline-offset:3px;
+  border-radius:2px;
+}
+
+/* ============ REVEAL ANIMATION ============ */
+.reveal{
+  opacity:0;
+  transform:translateY(26px);
+  transition:opacity .8s var(--ease), transform .8s var(--ease);
+}
+.reveal.is-visible{opacity:1; transform:translateY(0);}
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1; transform:none;}
+}
+
+/* ============ HEADER ============ */
+.site-header{
+  position:fixed;
+  top:0; left:0; right:0;
+  z-index:100;
+  padding-block:18px;
+  background:transparent;
+  transition:background-color .4s var(--ease), padding .4s var(--ease), border-color .4s;
+  border-bottom:1px solid transparent;
+}
+.site-header.scrolled{
+  background:var(--bg);
+  border-color:var(--line);
+  padding-block:12px;
+}
+.site-header .container{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:'Noto Serif Armenian', serif;
+  font-weight:700;
+  font-size:18px;
+  letter-spacing:.02em;
+}
+.brand .ring-mark{width:30px;height:30px;flex:none;}
+.brand .ring-mark circle{fill:none; stroke:var(--moss);}
+
+.main-nav{
+  display:none;
+  gap:32px;
+}
+.main-nav a{
+  font-size:14px;
+  font-weight:500;
+  color:var(--ink-soft);
+  position:relative;
+  transition:color .25s;
+}
+.main-nav a:hover{color:var(--ink);}
+.main-nav a::after{
+  content:"";
+  position:absolute; left:0; right:0; bottom:-6px;
+  height:1px; background:var(--clay);
+  transform:scaleX(0); transform-origin:left;
+  transition:transform .3s var(--ease);
+}
+.main-nav a:hover::after{transform:scaleX(1);}
+
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.theme-toggle{
+  width:38px;height:38px;
+  border:1px solid var(--line);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  flex:none;
+  transition:border-color .3s, transform .3s var(--ease);
+}
+.theme-toggle:hover{transform:rotate(20deg);}
+.theme-toggle svg{width:17px;height:17px;stroke:var(--ink); fill:none; stroke-width:1.6;}
+.theme-toggle .moon{display:none;}
+html[data-theme="dark"] .theme-toggle .sun{display:none;}
+html[data-theme="dark"] .theme-toggle .moon{display:block;}
+
+.phone-pill{
+  display:none;
+  align-items:center;
+  gap:8px;
+  border:1px solid var(--line);
+  padding:9px 16px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:600;
+  transition:border-color .3s, background .3s;
+}
+.phone-pill:hover{border-color:var(--clay); background:var(--clay-soft);}
+.phone-pill svg{width:14px;height:14px;stroke:var(--clay); fill:none; stroke-width:1.8;}
+
+.burger{
+  width:38px;height:38px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:5px;
+  flex:none;
+}
+.burger span{width:20px;height:1px;background:var(--ink); transition:transform .3s, opacity .3s;}
+.burger.open span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+.burger.open span:nth-child(2){opacity:0;}
+.burger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+
+.mobile-nav{
+  position:fixed; inset:0;
+  background:var(--bg);
+  z-index:90;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:30px;
+  transform:translateY(-100%);
+  transition:transform .5s var(--ease);
+}
+.mobile-nav.open{transform:translateY(0);}
+.mobile-nav a{font-family:'Noto Serif Armenian',serif; font-size:26px; font-weight:600;}
+.mobile-nav .phone-pill{display:inline-flex; margin-top:10px;}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  padding-top:120px;
+  padding-bottom:80px;
+  overflow:hidden;
+}
+.hero-contours{
+  position:absolute;
+  top:50%; right:-10%;
+  width:min(900px, 80vw);
+  height:auto;
+  transform:translateY(-50%);
+  opacity:.9;
+  z-index:0;
+}
+.hero-contours path{
+  fill:none;
+  stroke:var(--moss);
+  stroke-width:1.1;
+}
+.hero-contours .c1{stroke-opacity:.55;}
+.hero-contours .c2{stroke-opacity:.45;}
+.hero-contours .c3{stroke-opacity:.38;}
+.hero-contours .c4{stroke-opacity:.30;}
+.hero-contours .c5{stroke-opacity:.22;}
+.hero-contours .c6{stroke-opacity:.16;}
+
+.hero-content{
+  position:relative;
+  z-index:1;
+  max-width:680px;
+}
+.hero h1{
+  font-size:clamp(38px, 6vw, 68px);
+  line-height:1.08;
+  margin-bottom:24px;
+}
+.hero p.lead{
+  font-size:18px;
+  color:var(--ink-soft);
+  max-width:540px;
+  margin-bottom:38px;
+}
+.hero-ctas{
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+}
+
+.scroll-cue{
+  position:absolute;
+  bottom:36px; left:24px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:11px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+}
+.scroll-cue svg{width:14px;height:18px;stroke:var(--ink-soft); fill:none; stroke-width:1.4;
+  animation:bob 2.2s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+
+/* ============ ABOUT / RINGS ============ */
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:56px;
+  align-items:center;
+}
+.about-text p{color:var(--ink-soft); margin-bottom:18px; font-size:16.5px;}
+.about-text p:last-child{margin-bottom:0;}
+
+.rings-panel{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:30px;
+}
+.rings-graphic{width:min(280px, 70vw); height:auto;}
+.rings-graphic circle{fill:none;}
+.rings-graphic .r1{stroke:var(--ring-1); stroke-width:18;}
+.rings-graphic .r2{stroke:var(--ring-2); stroke-width:18;}
+.rings-graphic .r3{stroke:var(--ring-3); stroke-width:18;}
+.rings-graphic .r4{stroke:var(--moss); stroke-width:2;}
+.rings-graphic .core{fill:var(--moss);}
+
+.timeline{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:0;
+}
+.timeline li{
+  display:flex;
+  gap:16px;
+  padding-block:14px;
+  border-top:1px solid var(--line);
+  font-size:14px;
+}
+.timeline li:first-child{border-top:none;}
+.timeline .dot{
+  flex:none;
+  width:7px;height:7px;
+  border-radius:50%;
+  background:var(--clay);
+  margin-top:6px;
+}
+.timeline strong{
+  display:block;
+  font-weight:600;
+  margin-bottom:2px;
+}
+.timeline span{color:var(--ink-soft);}
+.rings-caption{
+  font-size:13.5px;
+  color:var(--ink-soft);
+  text-align:center;
+  font-style:italic;
+  max-width:280px;
+}
+
+/* ============ WHY US ============ */
+.why-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+}
+.why-card{
+  background:var(--bg);
+  padding:36px 30px;
+  transition:background-color .35s;
+}
+.why-card:hover{background:var(--surface-soft);}
+.why-card .num{
+  font-family:'Noto Serif Armenian', serif;
+  font-size:13px;
+  color:var(--clay);
+  font-weight:600;
+  letter-spacing:.05em;
+  margin-bottom:18px;
+  display:block;
+}
+.why-card h3{
+  font-size:19px;
+  margin-bottom:10px;
+}
+.why-card p{
+  color:var(--ink-soft);
+  font-size:15px;
+}
+
+/* ============ GALLERY ============ */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:18px;
+}
+.g-item{
+  position:relative;
+  border-radius:var(--radius);
+  overflow:hidden;
+  background:var(--surface-soft);
+  cursor:pointer;
+}
+.g-item .frame{
+  position:relative;
+  width:100%;
+  aspect-ratio:4/3;
+  overflow:hidden;
+  background:linear-gradient(135deg, var(--moss-soft), var(--surface-soft));
+}
+.g-item img{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  object-fit:cover;
+  object-position:center;
+  transition:transform .7s var(--ease);
+  opacity:0;
+}
+.g-item img.loaded{opacity:1; transition:opacity .5s, transform .7s var(--ease);}
+.g-item:hover img{transform:scale(1.06);}
+.g-fallback{
+  position:absolute; inset:0;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  color:var(--ink-soft);
+  font-size:12px;
+  text-align:center;
+  padding:20px;
+}
+.g-fallback svg{width:26px;height:26px; stroke:var(--ink-soft); fill:none; stroke-width:1.4;}
+.g-item.img-error .g-fallback{display:flex;}
+
+.g-caption{
+  position:absolute;
+  left:0; right:0; bottom:0;
+  padding:18px 18px 16px;
+  background:linear-gradient(to top, rgba(0,0,0,.62), transparent);
+  color:#F4F1E8;
+  z-index:2;
+}
+.g-caption .tag{
+  font-size:10.5px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  opacity:.8;
+  display:block;
+  margin-bottom:3px;
+}
+.g-caption .name{
+  font-family:'Noto Serif Armenian', serif;
+  font-size:16px;
+  font-weight:600;
+}
+
+.g-item.feature .frame{aspect-ratio:4/3;}
+
+/* lightbox */
+.lightbox{
+  position:fixed; inset:0;
+  background:rgba(10,12,8,.92);
+  z-index:200;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:32px;
+}
+.lightbox.open{display:flex;}
+.lightbox figure{
+  max-width:min(900px, 92vw);
+  max-height:88vh;
+}
+.lightbox img{
+  max-width:100%;
+  max-height:78vh;
+  width:auto;
+  margin:0 auto;
+  border-radius:2px;
+}
+.lightbox figcaption{
+  color:#F4F1E8;
+  text-align:center;
+  margin-top:14px;
+  font-size:14px;
+  letter-spacing:.03em;
+}
+.lightbox-close{
+  position:absolute;
+  top:28px; right:28px;
+  width:42px;height:42px;
+  border:1px solid rgba(244,241,232,.3);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.lightbox-close svg{width:16px;height:16px; stroke:#F4F1E8; fill:none; stroke-width:1.6;}
+
+/* ============ PRICING ============ */
+.price-wrap{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:40px;
+  align-items:stretch;
+}
+.price-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:44px 38px;
+  box-shadow:var(--shadow);
+  position:relative;
+}
+.price-card .from{
+  font-size:13px;
+  color:var(--ink-soft);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+.price-card .amount{
+  font-family:'Noto Serif Armenian', serif;
+  font-size:clamp(38px,5vw,54px);
+  font-weight:700;
+  color:var(--ink);
+  line-height:1;
+  margin-bottom:6px;
+}
+.price-card .amount span{
+  font-size:18px;
+  font-weight:500;
+  color:var(--ink-soft);
+  font-family:'Noto Sans Armenian', sans-serif;
+}
+.price-card .note{
+  font-size:14px;
+  color:var(--ink-soft);
+  margin-bottom:30px;
+}
+.price-card .btn{width:100%; justify-content:center;}
+
+.price-factors h3{font-size:16px; margin-bottom:18px;}
+.price-factors ul{display:flex; flex-direction:column; gap:14px;}
+.price-factors li{
+  display:flex;
+  gap:12px;
+  font-size:15px;
+  color:var(--ink-soft);
+  padding-bottom:14px;
+  border-bottom:1px solid var(--line);
+}
+.price-factors li:last-child{border-bottom:none; padding-bottom:0;}
+.price-factors svg{width:16px;height:16px; flex:none; margin-top:2px; stroke:var(--clay); fill:none; stroke-width:1.8;}
+
+/* ============ CONTACT ============ */
+.contact-section{
+  background:var(--ink);
+  color:var(--bg);
+}
+html[data-theme="dark"] .contact-section{background:var(--surface);}
+.contact-section .eyebrow{color:var(--clay);}
+.contact-section .eyebrow::before{background:var(--clay);}
+.contact-section h2{color:var(--bg);}
+html[data-theme="dark"] .contact-section h2{color:var(--ink);}
+.contact-section p.lead{color:rgba(241,236,225,.65); max-width:520px; margin-bottom:40px; font-size:17px;}
+html[data-theme="dark"] .contact-section p.lead{color:var(--ink-soft);}
+
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:20px;
+}
+.contact-card{
+  border:1px solid rgba(241,236,225,.18);
+  padding:30px;
+  border-radius:var(--radius);
+  display:flex;
+  align-items:center;
+  gap:18px;
+  transition:border-color .3s, background .3s;
+}
+html[data-theme="dark"] .contact-card{border-color:var(--line);}
+.contact-card:hover{border-color:var(--clay); background:rgba(241,236,225,.04);}
+.contact-card .icon{
+  width:46px;height:46px;
+  flex:none;
+  border-radius:50%;
+  border:1px solid rgba(241,236,225,.25);
+  display:flex;align-items:center;justify-content:center;
+}
+html[data-theme="dark"] .contact-card .icon{border-color:var(--line);}
+.contact-card .icon svg{width:18px;height:18px; stroke:var(--clay); fill:none; stroke-width:1.7;}
+.contact-card .label{
+  font-size:12px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  opacity:.6;
+  margin-bottom:4px;
+}
+.contact-card .value{
+  font-family:'Noto Serif Armenian', serif;
+  font-size:20px;
+  font-weight:600;
+}
+
+/* ============ FOOTER ============ */
+footer{
+  padding-block:40px;
+  border-top:1px solid var(--line);
+}
+.footer-inner{
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+  align-items:center;
+  text-align:center;
+}
+.footer-nav{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:24px;
+  font-size:13px;
+  color:var(--ink-soft);
+}
+.footer-nav a:hover{color:var(--ink);}
+.copyright{font-size:12.5px; color:var(--ink-soft);}
+
+/* ============ RESPONSIVE ============ */
+@media (min-width:760px){
+  .main-nav{display:flex;}
+  .phone-pill{display:flex;}
+  .burger{display:none;}
+  .about-grid{grid-template-columns:1.1fr .9fr;}
+  .why-grid{grid-template-columns:repeat(2,1fr);}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);}
+  .g-item.feature{grid-column:span 2;}
+  .price-wrap{grid-template-columns:1fr 1fr;}
+  .contact-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-inner{flex-direction:row; justify-content:space-between; text-align:left;}
+}
+@media (min-width:1020px){
+  .why-grid{grid-template-columns:repeat(3,1fr);}
+  .gallery-grid{grid-template-columns:repeat(3,1fr);}
+  .g-item.feature{grid-column:span 2;}
+}
+@media (max-width:759px){
+  section{padding-block:64px;}
+  .hero-contours{opacity:.5; right:-30%;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="container">
+    <a href="#hero" class="brand">
+      <svg class="ring-mark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" stroke-width="1.1"/><circle cx="20" cy="20" r="12" stroke-width="1.1"/><circle cx="20" cy="20" r="7" stroke-width="1.1"/><circle cx="20" cy="20" r="2.4" fill="currentColor" stroke="none" style="fill:var(--moss);"/></svg>
+     
+    </a>
+
+    <nav class="main-nav" aria-label="Հիմնական նավիգացիա">
+      <a href="#about">Մեր մասին</a>
+      <a href="#why">Առավելություններ</a>
+      <a href="#gallery">Նախագծեր</a>
+      <a href="#pricing">Գներ</a>
+      <a href="#contact">Կապ</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Փոխել տեսքը (մութ/լույս)">
+        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+        <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+      </button>
+
+      <a class="phone-pill" href="tel:+37444545453">
+        <svg viewBox="0 0 24 24"><path d="M6.5 4h3l1.7 4.4-2.1 1.8a12 12 0 0 0 5.7 5.7l1.8-2.1L21 15.5v3a1.7 1.7 0 0 1-1.8 1.7A16 16 0 0 1 4.8 5.8 1.7 1.7 0 0 1 6.5 4z"/></svg>
+        044 545 453
+      </a>
+
+      <button class="burger" id="burgerBtn" aria-label="Բացել մենյուն" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MOBILE NAV ============ -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about">Մեր մասին</a>
+  <a href="#why">Առավելություններ</a>
+  <a href="#gallery">Նախագծեր</a>
+  <a href="#pricing">Գներ</a>
+  <a href="#contact">Կապ</a>
+  <a class="phone-pill" href="tel:+37444545453">
+    <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--clay);fill:none;stroke-width:1.8;"><path d="M6.5 4h3l1.7 4.4-2.1 1.8a12 12 0 0 0 5.7 5.7l1.8-2.1L21 15.5v3a1.7 1.7 0 0 1-1.8 1.7A16 16 0 0 1 4.8 5.8 1.7 1.7 0 0 1 6.5 4z"/></svg>
+    044 545 453
+  </a>
+</div>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <svg class="hero-contours" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <g>
+        <path class="c6" transform="translate(400,300) scale(1.18) translate(-400,-300)" d="M400,80 C520,90 610,150 635,260 C660,372 600,472 480,512 C360,552 215,520 148,420 C80,320 112,188 222,118 C300,70 400,80 400,80 Z"/>
+        <path class="c5" transform="translate(400,300) scale(0.94) translate(-400,-300)" d="M400,80 C520,90 610,150 635,260 C660,372 600,472 480,512 C360,552 215,520 148,420 C80,320 112,188 222,118 C300,70 400,80 400,80 Z"/>
+        <path class="c4" transform="translate(400,300) scale(0.72) translate(-400,-300)" d="M400,80 C520,90 610,150 635,260 C660,372 600,472 480,512 C360,552 215,520 148,420 C80,320 112,188 222,118 C300,70 400,80 400,80 Z"/>
+        <path class="c3" transform="translate(400,300) scale(0.52) translate(-400,-300)" d="M400,80 C520,90 610,150 635,260 C660,372 600,472 480,512 C360,552 215,520 148,420 C80,320 112,188 222,118 C300,70 400,80 400,80 Z"/>
+        <path class="c2" transform="translate(400,300) scale(0.34) translate(-400,-300)" d="M400,80 C520,90 610,150 635,260 C660,372 600,472 480,512 C360,552 215,520 148,420 C80,320 112,188 222,118 C300,70 400,80 400,80 Z"/>
+        <path class="c1" transform="translate(400,300) scale(0.18) translate(-400,-300)" d="M400,80 C520,90 610,150 635,260 C660,372 600,472 480,512 C360,552 215,520 148,420 C80,320 112,188 222,118 C300,70 400,80 400,80 Z"/>
+      </g>
+    </svg>
+
+    <div class="container">
+      <div class="hero-content reveal">
+        <p class="eyebrow">Բացառիկ էկո շինարարություն</p>
+        <h1>Տներ, որ շնչում են բնության հետ</h1>
+        <p class="lead">Բազմամյա փորձով նախագծում և կառուցում ենք էներգաարդյունավետ, էկոլոգիապես մաքուր ու լիովին անհատական տներ, որտեղ ճարտարապետությունը և բնությունը դառնում են մեկ ամբողջություն։</p>
+        <div class="hero-ctas">
+          <a href="#gallery" class="btn btn-primary">Տեսնել նախագծերը</a>
+          <a href="tel:+37444545453" class="btn btn-outline">
+            <svg class="btn-icon" viewBox="0 0 24 24" style="stroke:currentColor; fill:none; stroke-width:1.8;"><path d="M6.5 4h3l1.7 4.4-2.1 1.8a12 12 0 0 0 5.7 5.7l1.8-2.1L21 15.5v3a1.7 1.7 0 0 1-1.8 1.7A16 16 0 0 1 4.8 5.8 1.7 1.7 0 0 1 6.5 4z"/></svg>
+            044 545 453
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      <span>ոլորել</span>
+      <svg viewBox="0 0 14 18"><path d="M1 1l6 6 6-6M7 0v15"/></svg>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p class="eyebrow">Մեր պատումը</p>
+          <h2>Փորձ, որին կարելի է վստահել</h2>
+          <p>Մենք բազմամյա փորձ ունենք էկոլոգիապես մաքուր տների նախագծման և կառուցման ոլորտում։ Յուրաքանչյուր նախագիծ սկսում ենք հաճախորդի կենսակերպի և տեղանքի առանձնահատկությունների ուսումնասիրությունից, ու ավարտում ենք միայն այն ժամանակ, երբ վստահ ենք, որ տունը կդիմանա տարիների ընթացքին։</p>
+          <p>Բացառիկ մոտեցումը մեզ համար նշանակում է անհատական ճարտարապետություն, որակյալ բնական նյութեր և ուշադրություն ամեն մի մանրամասնի նկատմամբ՝ առանց փոխզիջումների։</p>
+        </div>
+
+        <div class="rings-panel reveal">
+          <svg class="rings-graphic" viewBox="0 0 220 220" aria-hidden="true">
+            <circle class="r1" cx="110" cy="110" r="95"/>
+            <circle class="r2" cx="110" cy="110" r="68"/>
+            <circle class="r3" cx="110" cy="110" r="42"/>
+            <circle class="r4" cx="110" cy="110" r="18"/>
+            <circle class="core" cx="110" cy="110" r="4"/>
+          </svg>
+          <ul class="timeline">
+            <li><span class="dot"></span><div><strong>Հիմնադրում</strong><span>Սկսեցինք էկո շինարարության գործը՝ հստակ սկզբունքներով։</span></div></li>
+            <li><span class="dot"></span><div><strong>Առաջին նախագծեր</strong><span>Կուտակեցինք գործնական փորձ իրական, բարդ տեղանքների վրա։</span></div></li>
+            <li><span class="dot"></span><div><strong>Անհատական մոտեցում</strong><span>Ամեն հաճախորդի համար՝ իր ուրույն ճարտարապետական լուծումը։</span></div></li>
+            <li><span class="dot"></span><div><strong>Այսօր</strong><span>Շարունակում ենք կառուցել բացառիկ տներ՝ նույն ուշադրությամբ։</span></div></li>
+          </ul>
+          <p class="rings-caption">Ինչպես ծառի օղակները՝ մեր փորձը կուտակվում է տարեցտարի։</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY US ============ -->
+  <section id="why">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Առավելություններ</p>
+        <h2>Ինչու ընտրել մեզ</h2>
+      </div>
+
+      <div class="why-grid reveal">
+        <div class="why-card">
+          <span class="num">01</span>
+          <h3>Էներգաարդյունավետություն</h3>
+          <p>Ջերմամեկուսացման ճիշտ լուծումներ, որոնք նվազագույնի են հասցնում ջեռուցման ու սառեցման ծախսերը։</p>
+        </div>
+        <div class="why-card">
+          <span class="num">02</span>
+          <h3>Բնական նյութեր</h3>
+          <p>Աշխատում ենք էկոլոգիապես մաքուր, շնչող նյութերով, որոնք ապահովում են առողջ միկրոկլիմա։</p>
+        </div>
+        <div class="why-card">
+          <span class="num">03</span>
+          <h3>Անհատական ճարտարապետություն</h3>
+          <p>Ամեն նախագիծ ստեղծվում է հաճախորդի ցանկությունների և հողատարածքի առանձնահատկություններին համապատասխան։</p>
+        </div>
+        <div class="why-card">
+          <span class="num">04</span>
+          <h3>Կայունություն և երկարակեցություն</h3>
+          <p>Կառուցում ենք այնպես, որ տունը մնա հուսալի և գեղեցիկ տասնամյակներ շարունակ։</p>
+        </div>
+        <div class="why-card">
+          <span class="num">05</span>
+          <h3>Լրիվ ուղեկցում</h3>
+          <p>Ուղեկցում ենք գործընթացը՝ նախագծից մինչև ձեր բացառիկ տան հանձնման պահը։</p>
+        </div>
+        <div class="why-card">
+          <span class="num">06</span>
+          <h3>Անհատական մոտեցում</h3>
+          <p>Յուրաքանչյուր հաճախորդի հետ աշխատում ենք անհատապես՝ հաշվի առնելով նրա բոլոր կարիքները։</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Պորտֆոլիո</p>
+        <h2>Մեր նախագծերը</h2>
+        <p>Յուրաքանչյուր նախագիծ եզակի է, ինչպես հաճախորդը, ում համար այն ստեղծվել է։</p>
+      </div>
+
+      <div class="gallery-grid reveal" id="galleryGrid">
+        <!-- gallery items injected via template below for consistency -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Նախագծային արժեք</p>
+        <h2>Գները</h2>
+        <p>Յուրաքանչյուր տուն անհատական հաշվարկի արժանի է։ Վերջնական գինը կախված է մակերեսից, նյութերից և ճարտարապետական բարդությունից։</p>
+      </div>
+
+      <div class="price-wrap reveal">
+        <div class="price-card">
+          <p class="from">Քառակուսի մետրը</p>
+          <p class="amount">120,000 ֏ <span>-ից</span></p>
+          <p class="note">Ստորև նշված գործոնների հաշվարկից հետո կազմվում է վերջնական, անհատական արժեքը։</p>
+          <a href="tel:+37444545453" class="btn btn-primary">Ստանալ անհատական հաշվարկ</a>
+        </div>
+
+        <div class="price-factors">
+          <h3>Հաշվարկի մեջ հաշվի ենք առնում</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg> Կառուցվածքի և մակերեսի բարդությունը</li>
+            <li><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg> Կիրառվող նյութերի որակը և տեսակը</li>
+            <li><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg> Ճարտարապետական անհատական լուծումները</li>
+            <li><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg> Տեղանքի և հողատարածքի առանձնահատկությունները</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <p class="eyebrow">Կապ մեզ հետ</p>
+      <h2 class="reveal">Սկսենք ձեր տան պատմությունը</h2>
+      <p class="lead reveal">Զանգահարեք կամ գրեք մեզ Facebook-ում, և մենք կպատասխանենք բոլոր հարցերին ու կկազմենք անհատական հաշվարկ։</p>
+
+      <div class="contact-grid reveal">
+        <a class="contact-card" href="tel:+37444545453">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M6.5 4h3l1.7 4.4-2.1 1.8a12 12 0 0 0 5.7 5.7l1.8-2.1L21 15.5v3a1.7 1.7 0 0 1-1.8 1.7A16 16 0 0 1 4.8 5.8 1.7 1.7 0 0 1 6.5 4z"/></svg></span>
+          <span>
+            <span class="label">Հեռախոս</span>
+            <span class="value">044 545 453</span>
+          </span>
+        </a>
+
+        <a class="contact-card" href="https://www.facebook.com/share/1D6FiBtZqa/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M14 9h2.5V6H14c-1.9 0-3.4 1.5-3.4 3.4V11H8v3h2.6v6H14v-6h2.3l.4-3H14v-1.4c0-.4.3-.6.6-.6z"/></svg></span>
+          <span>
+            <span class="label">Սոցիալական ցանց</span>
+            <span class="value">Facebook</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Փակել">
+    <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
+  <figure>
+    <img id="lightboxImg" src="" alt="">
+    <figcaption id="lightboxCaption"></figcaption>
+  </figure>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container footer-inner">
+    <a href="#hero" class="brand">
+      <svg class="ring-mark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" stroke-width="1.1"/><circle cx="20" cy="20" r="12" stroke-width="1.1"/><circle cx="20" cy="20" r="7" stroke-width="1.1"/><circle cx="20" cy="20" r="2.4" style="fill:var(--moss); stroke:none;"/></svg>
+      ԷԿՈ
+    </a>
+    <nav class="footer-nav">
+      <a href="#about">Մեր մասին</a>
+      <a href="#gallery">Նախագծեր</a>
+      <a href="#pricing">Գներ</a>
+      <a href="tel:+37444545453">044 545 453</a>
+      <a href="https://www.facebook.com/share/1D6FiBtZqa/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a>
+    </nav>
+    <p class="copyright" id="copyright"></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // ---------- THEME ----------
+  var root = document.documentElement;
+  var toggle = document.getElementById('themeToggle');
+  var saved = null;
+  try{ saved = localStorage.getItem('araratEcoTheme'); }catch(e){}
+  if(saved){
+    root.setAttribute('data-theme', saved);
+  } else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){
+    root.setAttribute('data-theme','dark');
+  }
+  toggle.addEventListener('click', function(){
+    var current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    var next = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try{ localStorage.setItem('araratEcoTheme', next); }catch(e){}
+  });
+
+  // ---------- HEADER SCROLL ----------
+  var header = document.getElementById('siteHeader');
+  function onScroll(){
+    if(window.scrollY > 30){ header.classList.add('scrolled'); }
+    else{ header.classList.remove('scrolled'); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // ---------- MOBILE NAV ----------
+  var burger = document.getElementById('burgerBtn');
+  var mobileNav = document.getElementById('mobileNav');
+  function closeMobile(){
+    burger.classList.remove('open');
+    burger.setAttribute('aria-expanded','false');
+    mobileNav.classList.remove('open');
+  }
+  burger.addEventListener('click', function(){
+    var isOpen = mobileNav.classList.toggle('open');
+    burger.classList.toggle('open', isOpen);
+    burger.setAttribute('aria-expanded', String(isOpen));
+  });
+  mobileNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', closeMobile);
+  });
+
+  // ---------- GALLERY BUILD ----------
+  var projects = [
+    {src:"1.JPG", type:"Էկո Վիլլա",            name:"Նախագիծ 01", feature:true},
+    {src:"2.JPG", type:"Ընտանեկան Կոթեջ",       name:"Նախագիծ 02"},
+    {src:"3.JPG", type:"Երկհարկանի Տուն",       name:"Նախագիծ 03"},
+    {src:"4.JPG", type:"Մինիմալիստական Տուն",   name:"Նախագիծ 04"},
+    {src:"5.JPG", type:"Էկո Ամառանոց",          name:"Նախագիծ 05"},
+    {src:"6.JPG", type:"Թաունհաուս",            name:"Նախագիծ 06"},
+    {src:"7.JPG", type:"Բացառիկ Վիլլա",         name:"Նախագիծ 07", feature:true}
+  ];
+
+  var grid = document.getElementById('galleryGrid');
+  projects.forEach(function(p, i){
+    var item = document.createElement('div');
+    item.className = 'g-item' + (p.feature ? ' feature' : '');
+
+    var frame = document.createElement('div');
+    frame.className = 'frame';
+
+    var img = document.createElement('img');
+    img.src = p.src;
+    img.alt = p.type + ' — ' + p.name;
+    img.loading = 'lazy';
+    img.addEventListener('load', function(){ img.classList.add('loaded'); });
+    img.addEventListener('error', function(){ item.classList.add('img-error'); });
+
+    var fallback = document.createElement('div');
+    fallback.className = 'g-fallback';
+    fallback.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 16l4.5-5.5 3 3.3L16 8l4 8H4z"/><circle cx="8" cy="8" r="1.6"/></svg><span>' + p.name + '</span>';
+
+    var caption = document.createElement('div');
+    caption.className = 'g-caption';
+    caption.innerHTML = '<span class="tag">' + p.type + '</span><span class="name">' + p.name + '</span>';
+
+    frame.appendChild(img);
+    frame.appendChild(fallback);
+    item.appendChild(frame);
+    item.appendChild(caption);
+    grid.appendChild(item);
+
+    item.addEventListener('click', function(){ openLightbox(p); });
+  });
+
+  // ---------- LIGHTBOX ----------
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightboxImg');
+  var lightboxCaption = document.getElementById('lightboxCaption');
+  var lightboxClose = document.getElementById('lightboxClose');
+
+  function openLightbox(p){
+    lightboxImg.src = p.src;
+    lightboxImg.alt = p.type + ' — ' + p.name;
+    lightboxCaption.textContent = p.type + ' — ' + p.name;
+    lightbox.classList.add('open');
+  }
+  function closeLightbox(){ lightbox.classList.remove('open'); }
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function(e){ if(e.target === lightbox){ closeLightbox(); } });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ closeLightbox(); } });
+
+  // ---------- REVEAL ON SCROLL ----------
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduceMotion && 'IntersectionObserver' in window){
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.15});
+    document.querySelectorAll('.reveal').forEach(function(el){ observer.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  // ---------- FOOTER YEAR ----------
+  document.getElementById('copyright').textContent = '© ' + new Date().getFullYear() + '  ԷԿՈ։ Բոլոր իրավունքները պաշտպանված են։';
+})();
+</script>
+
+</body>
+</html>
